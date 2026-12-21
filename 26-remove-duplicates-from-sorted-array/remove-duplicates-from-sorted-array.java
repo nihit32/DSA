@@ -1,14 +1,18 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int i=0;
-
-        for(int j=0; j<nums.length; j++){
+        int i=1;
+        int j=0;
+        while(i<nums.length){
             if(nums[i] != nums[j]){
-                nums[i+1] = nums[j];
+                nums[j+1] = nums[i];
+                i++;
+                j++;
+            }
+            else{
                 i++;
             }
         }
 
-        return i+1;
+        return j+1;
     }
 }
