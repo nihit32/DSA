@@ -3,19 +3,23 @@ class Solution {
          int even = 0;
          int odd = 1;
          int i = 0;
-         int temp[] = new int[nums.length];
-         while(i<nums.length){
-            if(nums[i]%2==0){ 
-                temp[even] = nums[i];
+        //  int temp[] = new int[nums.length];
+         while(even < nums.length && odd < nums.length){
+            if(nums[even]%2==0){ 
                 even+=2;
             }
-            else{
-                temp[odd] = nums[i];
+            else if(nums[odd]%2 !=0){
                 odd+=2;
             }
-            i++;
+            else{
+                int temp = nums[even];
+                nums[even] = nums[odd];
+                nums[odd] = temp;
+                even+=2;
+                odd+=2;
+            }
          }
 
-         return temp;
+         return nums;
     }
 }
